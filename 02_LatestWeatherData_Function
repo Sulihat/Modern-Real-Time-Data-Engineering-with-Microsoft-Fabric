@@ -1,0 +1,39 @@
+.create-or-alter function LatestWeatherData()
+{
+    HistoricalWeatherData
+    | extend localtime_dt = todatetime(localtime)
+    | extend 
+        alerts = parse_json(alerts_json),
+        forecast = parse_json(forecast_json)
+
+    // Keep only the latest row
+    | summarize arg_max(localtime_dt, *)
+
+    // Flatten ALERTS (first alert only)
+    | extend
+        alert_headline = tostring(alerts[0].headline),
+        alert_severity = tostring(alerts[0].severity),
+        alert_description = tostring(alerts[0].description),
+        alert_instruction = tostring(alerts[0].instruction)
+
+    // Flatten FORECAST array (one row per day)
+    | mv-expand forecast_day = forecast
+    | extend
+        forecast_date = todatetime(forecast_day['date']),
+        forecast_max_temp = todouble(forecast_day.maxtemp_c),
+        forecast_min_temp = todouble(forecast_day.mintemp_c),
+        forecast_condition = tostring(forecast_day.condition)
+
+    // Final flat schema
+    | project
+        localtime_dt,
+        name, region, country, lat, lon,
+        temp_c, feelslike_c, humidity, wind_kph, uv, cloud,
+        condition_text, condition_icon, air_quality,
+        wind_degree, wind_dir, pressure_in, precip_in, is_day,
+        alert_headline, alert_severity, alert_description, alert_instruction,
+        forecast_date, forecast_max_temp, forecast_min_temp, forecast_condition
+}
+
+// Run the function to get the latest weather flat table
+LatestWeatherData()
