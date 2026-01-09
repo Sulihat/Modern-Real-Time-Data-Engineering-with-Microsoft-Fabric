@@ -22,3 +22,7 @@ The project focuses on data engineering best practices and it highlights how Mic
 ## Architecture
 <img width="1920" height="1080" alt="data engineering project workflow" src="https://github.com/user-attachments/assets/0da8b6e9-c898-4569-af33-a4b08172eca0" />
 
+# Solution Overview
+For a detailed explanation of the solution design, architecture decisions, data modeling approach, and step-by-step walkthrough, please read my article published on LinkedIn.
+👉 Link to the LinkedIn article: (https://www.linkedin.com/pulse/modern-real-time-data-engineering-microsoft-fabric-weather-sobalaje-lldqe)
+
